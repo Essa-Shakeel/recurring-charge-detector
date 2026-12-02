@@ -1,0 +1,14 @@
+{
+  "name": "recurring-charge-detector",
+  "version": "1.0.0",
+  "description": "Upload your transactions and it finds the subscriptions you forgot about.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/recurring-charge-detector/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

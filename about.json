@@ -1,0 +1,12 @@
+{
+  "features": [
+    "Reads a card or bank CSV from a file upload or pasted text",
+    "Cleans merchant names so store numbers and card ids do not split one subscription",
+    "Detects weekly, every-two-weeks, monthly and yearly charges",
+    "Flags a merchant only when its amounts stay within 10% of the typical price",
+    "Lists yearly cost, last charge and next expected date for each subscription",
+    "Runs in the browser, nothing is uploaded"
+  ],
+  "how": "Merchants are grouped by a cleaned name. A group is recurring when it has 3+ charges, the median gap sits within tolerance of 7, 14, 30 or 365 days, and every amount is within 10% of the median. Yearly cost is `typical amount x charges per year`.",
+  "topics": ["subscriptions", "recurring-payments", "personal-finance", "budgeting"]
+}

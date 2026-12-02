@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" style="--accent:#15803d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recurring Charge Detector · Free Open-Source Calculator</title>
+<meta name="description" content="Upload your transactions and it finds the subscriptions you forgot about.">
+<meta property="og:title" content="Recurring Charge Detector">
+<meta property="og:description" content="Upload your transactions and it finds the subscriptions you forgot about.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/recurring-charge-detector/">
+<meta property="og:image" content="https://essa-shakeel.github.io/recurring-charge-detector/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/recurring-charge-detector/assets/og.png">
+<meta name="theme-color" content="#15803d">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#7 · Budgeting & Cash Flow</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/recurring-charge-detector">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Recurring Charge Detector</h1>
+    <p class="lead">Upload your transactions and it finds the subscriptions you forgot about.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your transactions</h2>
+      <p class="muted">Export a CSV with three columns in this order: date, description, amount. Bank-style negative amounts are charges. The file is read in this browser and never uploaded.</p>
+      <label class="field"><span>Upload a CSV file</span><input type="file" id="file" accept=".csv,text/csv"></label>
+      <label class="field"><span>Or paste the CSV, with a header row</span><textarea name="csv" rows="14" spellcheck="false">Date,Description,Amount
+2026-09-01,GOODLIFE FITNESS #0412,-59.98
+2026-09-03,NETFLIX.COM,-18.99
+2026-09-05,"ROGERS WIRELESS, MISSISSAUGA",-96.45
+2026-09-10,SPOTIFY P0A1B2C3,-12.99
+2026-09-12,PRESTO *RELOAD,-40.00
+2026-09-16,APPLE.COM/BILL,-6.99
+2026-09-18,LOBLAWS #0412 WINDSOR,-131.07
+2026-10-01,GOODLIFE FITNESS #0412,-59.98
+2026-10-02,PRESTO *RELOAD,-40.00
+2026-10-03,NETFLIX.COM,-18.99
+2026-10-05,"ROGERS WIRELESS, MISSISSAUGA",-96.45
+2026-10-06,TIM HORTONS #2187,-4.85
+2026-10-10,SPOTIFY P0A1B2C3,-12.99
+2026-10-16,APPLE.COM/BILL,-6.99
+2026-10-22,LOBLAWS #0412 WINDSOR,-119.54
+2026-10-29,PRESTO *RELOAD,-40.00
+2026-11-01,GOODLIFE FITNESS #0412,-59.98
+2026-11-04,NETFLIX.COM,-18.99
+2026-11-05,"ROGERS WIRELESS, MISSISSAUGA",-96.45
+2026-11-10,SPOTIFY P0A1B2C3,-12.99
+2026-11-11,TIM HORTONS #2187,-6.12
+2026-11-16,APPLE.COM/BILL,-6.99
+2026-11-18,PAYROLL DEPOSIT MAPLE PINE DENTAL,2927.70
+2026-11-27,LOBLAWS #0412 WINDSOR,-98.23</textarea></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Recurring charges</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Descriptions are cleaned before they are compared: upper case, commas and <code>#</code> or <code>*</code> removed, and any word holding a digit dropped. So <code>TIM HORTONS #2187</code> becomes <code>TIM HORTONS</code>, and <code>SPOTIFY P0A1B2C3</code> becomes <code>SPOTIFY</code>.</p>
+    <p>A merchant is recurring when it has at least three charges, the median gap between charges is within the tolerance of a cadence, and every amount is within 10% of the median amount. The cadences are weekly (7 days, plus or minus 3), every two weeks (14, plus or minus 4), monthly (30, plus or minus 5) and yearly (365, plus or minus 15).</p>
+    <p>Yearly cost is <code>typical amount x charges per year</code>, with 52 for weekly, 26 for every two weeks, 12 for monthly and 1 for yearly. The next expected date adds one cadence to the last charge: one month for monthly, twelve months for yearly, and 7 or 14 days for weekly or every two weeks.</p>
+    <p>Limits: a price that moves more than 10% from the typical amount breaks the match, so a subscription that changed price may not show. Only charges in the file are read, and refunds and deposits are ignored. Check the list against your statements before you cancel anything.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/recurring-charge-detector">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
